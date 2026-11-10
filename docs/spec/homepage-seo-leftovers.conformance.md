@@ -8,7 +8,7 @@
 ## Coverage proof
 
 - `audited`: Goals G1–G5 · Non-Goals · Proposed Surface PS1–PS4 · S-001 · S-002 · S-003 · S-004 · S-005 · Open Questions
-- `unreconciled`: [] — no Diverged, no Not-built. S-005 is **Pending (sanctioned-open)**: the rendered browser gate is assigned to the orchestrator to run after `merge_ready`, per the L5/E2 launch contract (`user_testing` field); its ready-to-run checklist + serve commands are delivered in `docs/progress/backlog-5-homepage-seo-leftovers.md` (T8).
+- `unreconciled`: [] — no Diverged, no Not-built. S-005 gate **ran and PASSED** (2026-11-10, orchestrator-run per launch contract): chrome-devtools isolated context, branch @ 8765 vs base cf6020a @ 8766, 375px + 1440px — console clean, all requests 200 incl /favicon.ico, carousel zero visible blanks (desktop + mobile cycles), About parity vs base, logo 154×48 ratio-correct eager, zero lazy imgs initially visible. Record: keryxsolutions repo `docs/progress/backlog-5-usertesting/record.md` + screenshots 01–10.
 
 ## Goals
 
@@ -18,7 +18,7 @@
 | G2 About headings, wiring intact, visually unchanged (S-002) | **Conformed** | 2 `h3.profile-name` with original ids; `section#about` → `about-heading` resolves; Krishna section labelled; `margin-top: 0` pin neutralizes the only leaking h3 default; rendered parity proven at S-005 gate (by design) |
 | G3 featured screenshots truthful alts (S-003) | **Conformed** | 3 non-empty alts via `imageAlt` data + generator; wording vision-verified per image; operator review noted at closeout |
 | G4 logo ratio-correct width + resolving icon link (S-004) | **Conformed** | `width="154"` (500×156 asset @ height 48, recomputed from actual asset); `<link rel="icon" href="/favicon.ico">`; file exists; no-404 proof at S-005 gate |
-| G5 rendered no-regression proof (S-005) | **Pending (sanctioned-open)** | Orchestrator-run gate post-`merge_ready` (assignment preauthorized in launch contract); T8 checklist delivered |
+| G5 rendered no-regression proof (S-005) | **Conformed** | Orchestrator-run gate PASSED 2026-11-10 (isolated context, 375+1440, screenshots 01–10 + record in keryxsolutions `docs/progress/backlog-5-usertesting/`): console zero messages; network all-200 incl `/favicon.ico`; carousel 0 visible-not-loaded at both widths; About identical to base; logo eager 154×48; LCP guard — no lazy image initially visible |
 
 ## Non-Goals
 
