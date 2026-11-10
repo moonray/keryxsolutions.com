@@ -593,6 +593,7 @@ nav a:hover {
   font-weight: 400;
   line-height: 1;
   margin-bottom: 0.25rem;
+  margin-top: 0;
 }
 
 .profile-title {
