@@ -39,7 +39,7 @@ function renderSlides(items) {
         '              <div class="embla__slide">',
         `                <article class="work-card" aria-label="${project} for ${client}">`,
         '                  <div class="work-picture">',
-        `                    <img src="${image}" alt="${project}" width="340" height="190" />`,
+        `                    <img src="${image}" alt="${project}" width="340" height="190" loading="lazy" />`,
         '                  </div>',
         '                  <div class="work-copy">',
         `                    <h3 class="work-project">${project}</h3>`,
