@@ -131,3 +131,174 @@ Blocked gap: durable landing of S-001 + S-003 requires editing generator-owned s
 ## Context exception log
 
 (empty)
+
+---
+
+# Loop Progress — L5 / E2 (current epoch)
+
+(E1 above is frozen as the predecessor record; E2 appends only.)
+
+Issue: `moonray/keryxsolutions.com#5` — same contract, revised r2 after E1's terminal block was resolved by the overseer via Option B (revised plan + corrected authorization enumeration).
+
+## Metadata
+
+- lineage: L5 · epoch: E2 · invocation mode: **orchestrated** (escalation principal = backlog-overseer-launch; never ask end-user; terminal reports to orchestrator; steer only after live `paused`)
+- lifecycle state: **`paused`** (live, 2026-11-10, awaiting overseer steer on T1 drift decision) · pipeline phase: `task-T1-drift-hold`
+- branch/worktree: `backlog/5-homepage-seo-leftovers` @ `69ad93ff7eb071a060a6ebec39df6333149825cd` (checkout root; branch-in-checkout route — no worktree switch, no branch checkout, primary root untouched)
+- base_sha: `cf6020a` (verified ancestor of HEAD) · implementation_base_sha: `69ad93ff7eb071a060a6ebec39df6333149825cd` (= contract commit = HEAD at init)
+- contract_commit: `69ad93ff7eb071a060a6ebec39df6333149825cd`
+- Spec: `docs/spec/homepage-seo-leftovers.md` @ blob `53dcac01b538069527b95c11bcfe2ac4b5fa6769` (verified at HEAD)
+- Plan: `docs/plans/homepage-seo-leftovers.md` @ blob `392ed3463d769e347c90c0308df8d86189109e06` (verified at HEAD)
+- tuple_key: `website5:hsl@69ad93f`
+- authorization: revision 1, issuer `backlog-overseer-launch`, granted_at 2026-11-09 — **r2-CORRECTED enumeration**: git_scope = issue branch in `/Users/bala/Sites/keryxsolutions.com` ONLY; paths `{scripts/sync-work-content.mjs, resources/work-items.json, index.html (generated regions ONLY via `node scripts/sync-work-content.mjs` regeneration; non-generated markup direct), work.md (regeneration output only, never hand-edited), site CSS if pinned styles needed, docs/spec/homepage-seo-leftovers.md(+conformance), docs/plans/homepage-seo-leftovers.md, docs/progress/backlog-5-homepage-seo-leftovers.md}`; NO new binary assets; NO pushes/PRs; do NOT change issue #5 status or labels
+- contract_maintenance: workflow-only · contract_publication_scope: with-issue-only · doc_edits: false (beyond with-issue contract docs + this progress doc) · conformance_acceptances: none · stop: false
+- responsibility: preparation=overseer (done, r2) · deterministic_readiness=overseer (done: implementable) · independent_readiness=loop · implementation_evidence=loop · publication/landing/status_close/replacement/cleanup=overseer
+- delegation capabilities (persisted): explore = available (read-only); lane-direct implementation = available (ratified fallback — implementation happens in this lane, not sub-agents); oracle = available, degraded_ok=false
+- oracle budgets: tuple `website5:hsl@69ad93f` → 1 substantive verdict / 2 transport attempts (**FRESH**) · deterministic checks consume none · lineage ordinary-work budget: 0/2 verdicts consumed (ceiling 2 orchestrated)
+- predecessor_handoff: E1 blocked record @ `d5da188` (E1 section above) · maintenance_outcome: workflow-only · amendments: [] · siblings: none in flight
+
+### Constraints (persisted; source = E2 brief constraints + website-repo trusted rules)
+
+1. No AI-attribution lines in commit messages, ever.
+2. Commits within issue scope only; cadence per Deep Plan (pre-authorized by loop start); minimalism.
+3. Generated regions of `index.html` change ONLY via generator/data edits + `node scripts/sync-work-content.mjs` (+ `npx prettier --write index.html work.md`); `work.md` is regeneration output, never hand-edited.
+4. Issue AC typo `lazy="loading"` reads as `loading="lazy"`.
+5. Single-page site — `index.html` only for the page itself.
+6. NO apple-touch-icon link (Non-Goal; no square asset).
+7. Toolchain: no automated suite; validation = plan T6 greps + `python3` html.parser pass + href existence + T1 zero-diff precheck + T6 second-run idempotency via `node scripts/sync-work-content.mjs`; record exact commands + outputs; `node --check` on the generator after editing it.
+8. Closeout evidence: scenario IDs S-001..S-005; per-task grep/parser/diff outputs incl. BOTH generator runs (precheck zero-diff + post-change idempotency); final alt wording per screenshot + what each image shows; conformance matrix path; UT hand-off checklist.
+9. S-005 rendered gate: ORCHESTRATOR-run after `merge_ready` (chrome-devtools isolated context, local static server) — T8 deliverable = ready-to-run checklist + serve command; S-005 stays open in the matrix until then.
+
+Website-repo trusted rules (`AGENTS.md` @ `69ad93f`): read `DESIGN.md` before visual/content changes; `resources/work-items.json` is the source of truth for work content; format touched HTML with prettier.
+
+### Pre-existing dirtiness snapshot (E2 init, 2026-11-10)
+
+`git status --porcelain=v1` @ `69ad93ff` → **empty** (fully clean). This append is the first E2 write (owned progress path).
+
+### initialization_complete
+
+Recorded 2026-11-10 (E2). Re-verify PASSED before any edits: branch `backlog/5-homepage-seo-leftovers`, HEAD `69ad93ff7eb071a060a6ebec39df6333149825cd`, tree clean, spec blob `53dcac01…`, plan blob `392ed346…` at HEAD, `cf6020a` + `d5da188` ancestors. Route honored (branch-in-checkout; primary root untouched). Proceeding to Phase 2 (full spec/plan read + readiness).
+
+## Phase 2 readiness (E2)
+
+### Inline deterministic gate — verdict: IMPLEMENTABLE
+
+- Inputs readable at contract commit `69ad93f`; blobs match; worktree clean; ancestry OK (`cf6020a` ← `69ad93f`).
+- **No drift from spec grounding:** blobs byte-identical `cf6020a`→`HEAD` for `scripts/sync-work-content.mjs` (`f3ea297`), `resources/work-items.json` (`89213f0`), `index.html` (`8e68dfe`), `work.md` (`a1b838a`), `AGENTS.md` (`906b6b17`) — E1's grounding carries forward; determinstic checks consume no oracle budget.
+- Grounding greps @ HEAD (commands + outputs recorded): `grep -c "<img" index.html` → **24**; `grep -c 'loading="lazy"' index.html` → **3**; region markers FEATURED_WORK **399–474** / WORK_CAROUSEL **495–1003**; `grep 'rel="icon"'` → **none**; logo `height="48"` @ line 282; `div.profile-name` @ 1175 (`about-heading`) / 1228 (`about-krishna-heading`); `img.ipad-screenshot` @ 406/431/455; `favicon.ico` present (79,612 bytes).
+- Open Questions: none blocking (S-003 wording is implementer-verified by design, operator review at closeout). Scenarios S-001..S-005 stable IDs + observable Then outcomes. Proposed Surface sufficient (generator templates + data field + regenerated outputs + non-generated markup). Plan r2 ordered T1–T8 with expected files, validation commands, task→scenario table, risk/rollback notes. Toolchain matches static repo. **Authorization r2 enumeration covers every planned path — E1's gap is RESOLVED.** No spec↔plan contradictions (both carry the r2 generator mechanism).
+
+### Scenario → test map (filesystem/text integration — static repo, per plan T6; same shape as E1, r2 adds durability runs)
+
+| Scenario | Check | Layer / notes |
+|---|---|---|
+| S-001 | grep `loading="lazy"` count = 23; logo img no `loading`; carousel imgs keep width/height/alt; **T1 zero-diff precheck + T6 second-run idempotency** | filesystem integration |
+| S-002 | exactly 2 `h3.profile-name` with original ids; `section#about` aria-labelledby resolves; Krishna block labelled | filesystem integration + visual proof at S-005 gate |
+| S-003 | 3 `img.ipad-screenshot` non-empty alts; frames stay `aria-hidden` | filesystem integration + implementer views each image (T4); operator review at closeout |
+| S-004 | logo width+height; exactly 1 icon link; `test -f favicon.ico`; href existence | filesystem integration; no-404 proof at S-005 gate |
+| S-005 | rendered browser gate 375px + 1440px | end-to-end — ORCHESTRATOR-run after merge_ready (T8 delivers checklist + serve command); stays open in matrix |
+
+### Task → scenario map (bidirectional coverage: complete)
+
+T1→all (grounding + zero-diff precheck) · T2→S-001 · T3→S-002 · T4→S-003 · T5→S-004 · T6→S-001..S-004 (cross-cutting validation + durability) · T7→all (conformance matrix) · T8→S-005 (hand-off). **first_safe_task: T1** (read-only + precheck).
+
+### Oracle independent verdict — IMPLEMENTABLE (group `10A2A7D2`, 2026-11-10, 3/3 lanes completed)
+
+Lanes: `gpt-6.1-sol-high` (high), `claude-opus-5-5` (medium, provider claudeCode), `gpt-6-astra-medium` (medium). All three: verdict `implementable`, `spec_quality_verdict: ready`, `blocking_gaps: []`, `first_safe_task: T1`.
+
+**Budget:** tuple `website5:hsl@69ad93f` → **1/1 substantive verdict consumed, 1/2 transports** (the completed group call). Two pre-transport `invalidParams` rejections (single-lane overrides `claude-opus-5-5`, `claude-opus-5` → "unavailable model"; the Anthropic lane worked via the configured claudeCode provider in the group) consumed no budget. Routing drift vs the model-routing table (Review & Refine single-lane pick unavailable via override) — noted for the closeout report.
+
+**Reconciliation (every material claim dispositioned; no unresolved disagreements):**
+
+1. **Implementable; r2 fully + durably resolves E1's generated-surface gap** — lanes 1,2,3 — matches inline gate + E1 ground truth → **accepted**.
+2. **T1 precheck writes generated outputs in place (not purely read-only); converged baseline ⇒ zero diff** — lanes 1,3 — E1 verified `main()` writes both outputs unconditionally → **accepted**.
+3. **Zero-diff pipeline must include prettier** (AGENTS.md: sync alone leaves single-line attributes) and the check must be scoped `git diff --exit-code -- index.html work.md`, not whole-tree status (progress doc is legitimately dirty) — lane 2 (1/3 compatible) → **accepted**; adopted as the canonical T1/T6 pipeline: sync → prettier → scoped diff.
+4. **`imageAlt` must be attribute-safe** (use the generator's escape helper if present; otherwise keep alts free of `"`, `&`, `<`) — lane 2 → **accepted** (verify helper during T1 generator read; apply in T4).
+5. **S-002 details:** Krishna label container = nearest existing profile wrapper given `aria-labelledby="about-krishna-heading"` (name the element in the matrix); check `index.css` `.profile-name` typography pinning; baseline-capture About from `cf6020a` (git archive) for the S-005 comparison — lane 2 → **accepted** (T3/T8 details).
+6. **Plan rollback wording is stale r1** ("index.html (+ CSS)" only; actual rollback = revert the issue commits) — lane 2 — `contract_maintenance=workflow-only` so the plan is not amended in-loop → **accepted (record-only**; matrix + closeout note).
+7. **S-003 alts sit inside `aria-hidden` frames** → invisible to screen readers; SEO-oriented, consistent with the spec's "hoped-for, not promised" — lane 2 → **accepted** (closeout note).
+8. **T6 idempotency compares against the immediately preceding implemented/committed state**, not the implementation base — lane 3 → **accepted**.
+9. **html.parser pass supplements, never replaces, the structural greps** — lane 3 → **accepted** (both run).
+
+## Phase 3 preflight (E2)
+
+- On issue branch `backlog/5-homepage-seo-leftovers` (not main); only dirty path = this owned progress doc (expected). `implementation_base_sha = 69ad93ff` recorded.
+- Base freshness: branch pinned at contract commit `69ad93f`; `base_sha cf6020a` verified ancestor; no rebase/rewrite.
+- **Toolchain resolved (absolute; used for every validation run):**
+  - Generator: `cd /Users/bala/Sites/keryxsolutions.com && node scripts/sync-work-content.mjs`
+  - Format: `npx prettier --write index.html work.md` (same cwd)
+  - Zero-diff check: `git -C /Users/bala/Sites/keryxsolutions.com diff --exit-code -- index.html work.md`
+  - Generator syntax: `node --check /Users/bala/Sites/keryxsolutions.com/scripts/sync-work-content.mjs`
+  - Parser pass: `python3` html.parser over `index.html` (exact script recorded in T6)
+  - Greps per plan T6 (recorded with outputs in T6 section)
+- Pipeline discipline (oracle item 3): every sync run is followed by prettier before any diff.
+- Task execution: sequential (T2–T5 share `index.html` via different mechanisms; generator shared by T2/T4).
+- Commit cadence: one revertible commit per work item (T2, T3, T4, T5), then contract/closeout artifacts (T7 matrix + progress) as final commit(s). No AI-attribution lines.
+
+## T1 — recon + generated-baseline precheck (executed 2026-11-10)
+
+### Recon (all spec grounding confirmed)
+
+- Inventory: 24 `img` (1 logo / 3 featured `loading="lazy"` `alt=""` / 20 carousel without `loading`) ✓. Generator: carousel items = `type !== 'current'` (20); featured = `type === 'current'` (3: `motorygroup` + caseStudyUrl, `espritcreations`, `fwl`) ✓. Logo `img … height="48"` @ index.html:280–283. `favicon.ico` present (79,612 bytes) ✓. `<head>` has no icon links ✓.
+- `index.css` `.profile-name` (590–596): color, `font-size: var(--font-size-3xl)`, `font-weight: 400`, `line-height: 1`, `margin-bottom: 0.25rem` — plus media overrides at 1494 (`--font-size-4xl`) and 1704 (`--font-size-5xl`). **T3 pin identified:** h3 defaults would leak only `margin-block-start` (every other property is explicitly set); conversion needs `margin-top: 0` pinned (or equivalent) to stay visually unchanged.
+- `DESIGN.md` read (AGENTS.md requirement): featured-work contract (iPad frames, `.ipad-screenshot` only image, `--half` crop, white cards) — no conflict with S-003 alts (its device-frame example shows `alt=""` but as component usage example, not a rule; ratified spec r2 governs; frames stay `aria-hidden`). Noted for matrix.
+- `escapeHtml` helper exists (generator:18–25) → T4 `imageAlt` rendered through it (oracle item 4 satisfied); `REQUIRED_FIELDS` untouched.
+
+### Precheck result: **DRIFT — zero-diff gate FAILED**
+
+Commands + outputs (website root):
+
+```
+$ node scripts/sync-work-content.mjs
+Synced 20 carousel + 3 featured items to index.html and work.md
+$ npx prettier --write index.html work.md
+index.html 111ms / work.md 36ms   (npx fetched prettier@3.9.10)
+$ git diff --exit-code -- index.html work.md   → exit 1, single-line diff:
+-                <a class="featured-cta" href="work/motory-group/"
++                <a class="featured-cta" href="work/motory-group/index.html"
+(work.md: zero diff — converged)
+```
+
+### Drift archaeology (deterministic, read-only)
+
+- `7b6cb10` (2026-09-24, operator) “Use site-relative paths so case study resolves outside a root-served host” — coordinated change across `AGENTS.md` + generator + `work-items.json` + `index.html` + `work.md` establishing the **page-file form** as the canonical `caseStudyUrl` contract.
+- `207818c` (2026-10-06, operator) “fix: remove index.html from motory-group link” — 1-line hand-edit of ONLY `index.html`’s **generated** featured region to the directory form. Data/work.md/generator/AGENTS.md untouched. **This commit created the divergence** (committed output ≠ generator(committed data)).
+- `bc0001f` (2026-11-05) — FAQ-answer link (non-generated region, directory form); unaffected by sync; not part of this drift.
+- Classification: pre-existing generated-region hand-edit drift — exactly the pattern AGENTS.md warns “revert[s] on the next sync”. Any sync, including the S-001/S-003 regeneration this issue requires, re-introduces the page-file form.
+
+### Disposition: **PAUSED — live, awaiting overseer steer** (not proceeding past a failed gate)
+
+Plan T1: “require **zero diff**”; plan risk table: unintended generated-region change “shows up as a diff and blocks”; oracle lane 2 (accepted): “If T1 does find drift, record the diff and stop”. Proceeding by absorbing the href flip into issue commits would (a) revert a deliberate operator commit (`207818c` “fix:”) without immediately-prior approval — a repository-visible action — and (b) sweep an out-of-scope change into issue-scoped commits. Probe output restored (`git restore index.html`); verified status = progress doc only.
+
+**Decision request (to backlog-overseer-launch):** which href form is canonical for the featured-card case-study CTA?
+- **Option 1 (recommended):** ratify the **page-file form** (`work/motory-group/index.html`) — matches data + `work.md` + AGENTS.md rule + `7b6cb10` rationale. Steer "Option 1" → E2 resumes same epoch; first implementation commit is a disclosed regeneration-convergence commit (1 line; live-site behavior equivalent — both resolve; page-file form is the more robust one per AGENTS.md). No contract change; no new readiness.
+- **Option 2:** ratify the **directory form** (`207818c` intent) — requires pre-maintenance outside loop scope (`caseStudyUrl` → directory form + AGENTS.md rule text + `work.md` flip); loop records `handed_off_outside_loop`; successor epoch re-runs T1 for a fresh zero-diff.
+- Not viable: preserving the hand-edited href while regenerating (generator rewrites the whole region).
+
+## Task ledger (E2)
+
+| Task | Scenario(s) | Files | Owner | Status | Evidence |
+|---|---|---|---|---|---|
+| T1 recon + precheck | all | read-only + probe (restored) | loop-lane | **drift-hold (paused)** — recon complete; zero-diff gate FAILED on pre-existing `207818c` hand-edit | this section |
+| T2 lazy attrs | S-001 | generator `renderSlides` + regenerated outputs | loop-lane | pending steer | — |
+| T3 heading conversion | S-002 | index.html (non-generated) + `margin-top: 0` pin | loop-lane | pending (pin identified) | — |
+| T4 featured alts | S-003 | generator `renderFeaturedCards` + `imageAlt` data + regenerated outputs | loop-lane | pending | — |
+| T5 logo + icon link | S-004 | index.html head + logo img | loop-lane | pending | — |
+| T6 static validation | S-001..S-004 | read-only | loop-lane | pending | — |
+| T7 conformance matrix | all | docs/spec/homepage-seo-leftovers.conformance.md | loop-lane | pending | — |
+| T8 UT hand-off | S-005 | progress doc | loop-lane | pending | — |
+
+## Review and escape ledger (E2)
+
+(empty — no review findings yet; the T1 drift is a plan-gate failure, not a review finding)
+
+## Validation and resume log (E2)
+
+- 2026-11-10 init: branch/HEAD/blobs/dirtiness verified (HEAD `69ad93ff`, clean; spec `53dcac01`, plan `392ed346`); E2 section appended.
+- 2026-11-10 Phase 2: inline gate IMPLEMENTABLE; oracle group `10A2A7D2` 3/3 implementable (budget 1/1 verdict, 1/2 transports); maps + first_safe_task T1 persisted.
+- 2026-11-10 Phase 3: toolchain resolved; T1 recon complete; **precheck DRIFT** (featured-cta href, `207818c`); probe restored; paused pending decision.
+- **Resume instruction:** steer "Option 1" → resume same epoch at T2, starting with the disclosed regeneration-convergence commit (`node scripts/sync-work-content.mjs` + prettier; commit message discloses the `work/motory-group/` → `work/motory-group/index.html` line), then T2–T8 per plan. Steer "Option 2" → set state `handed_off_outside_loop`, terminal report (pre-maintenance owned by overseer), new epoch after maintenance. Tuple/readiness untouched by either option (no contract change in Option 1).
+
+## Context exception log (E2)
+
+(empty — oracle report + deterministic outputs were sufficient for every gate decision so far)
