@@ -108,7 +108,7 @@ async function renderFeaturedCards(items) {
     cards.push([
       `            <article class="${cardClass}">`,
       `              <div class="ipad-device ipad-device--portrait ipad-device--half" aria-hidden="true">`,
-      `                <img class="ipad-screenshot" src="${escapeHtml(item.image)}" alt="" loading="lazy" />`,
+      `                <img class="ipad-screenshot" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt ?? '')}" loading="lazy" />`,
       '              </div>',
       ...copy,
       '            </article>'

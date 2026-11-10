@@ -6,6 +6,7 @@
     "services": "Custom development, UX & design, Ongoing support, SEO",
     "stack": "Tech stack: WordPress, PHP",
     "image": "resources/motorygroup.jpg",
+    "imageAlt": "Car Dealership Automall homepage for Motory Group with buy here pay here headline, Find a Vehicle and Get Pre-Approved buttons, and customers holding car keys",
     "type": "current",
     "caseStudyUrl": "work/motory-group/index.html"
   },
@@ -16,6 +17,7 @@
     "services": "Custom development, Migration, Integration, Ongoing support",
     "stack": "Tech stack: Lightspeed POS & eCommerce, Javascript, Python",
     "image": "resources/espritcreations.jpg",
+    "imageAlt": "Wholesale Portal homepage for Esprit Creations jewelry with a Designed With Love headline over a model wearing turquoise rings and earrings",
     "type": "current"
   },
   {
@@ -25,6 +27,7 @@
     "services": "Custom development, Migration, Integration, Ongoing support",
     "stack": "Tech stack: WordPress, WooCommerce, PHP, Lightspeed POS & eCommerce, Javascript",
     "image": "resources/fwl.jpg",
+    "imageAlt": "Online Store homepage for Florida Wholesale Liquidation with a Website Launch Special on butcher block countertops beside a kitchen photo",
     "type": "current"
   },
   {
