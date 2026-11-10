@@ -13,6 +13,15 @@ deferred 2026-11-05), grounded against `index.html` @ `cf6020a` (single-page sit
 + 20 carousel work-card images (no `loading` attr); embla-carousel 8.0.0 translate
 carousel; `favicon.ico` exists at site root; no square icon asset exists).
 
+> **Generator fact (r2, found by L5-E1 readiness).** AGENTS.md marks index.html's
+> FEATURED_WORK and WORK_CAROUSEL regions as **generated**: `scripts/sync-work-content.mjs`
+> renders both from `resources/work-items.json` (slides via `renderSlides`; featured
+> cards via `renderFeaturedCards`, hardcoded `alt=""`; no alt field in the data) and
+> rewrites the same content into `work.md`. Hand-edits inside those regions revert on the
+> next sync — S-001/S-003 changes go **through the generator and its data**, and the
+> generated outputs (`index.html` regions + `work.md`) are regeneration results, not
+> hand edits. S-002/S-004 touch non-generated markup directly.
+
 > The issue's `lazy="loading"` typo reads as `loading="lazy"` (per its own body text).
 
 ## Goals
@@ -32,9 +41,14 @@ carousel; `favicon.ico` exists at site root; no square icon asset exists).
 
 ## Proposed Surface
 
-`index.html` only: `img` attributes (`loading`, `alt`, `width`), two `div.profile-name`
-→ `h3` conversions (ids preserved), one `<link rel="icon">` in `<head>`, and at most a
-few pinned CSS rules if heading defaults change rendering.
+- `scripts/sync-work-content.mjs` — `renderSlides` slide template gains
+  `loading="lazy"`; `renderFeaturedCards` renders a per-item alt (`imageAlt ?? ""`).
+- `resources/work-items.json` — optional `imageAlt` string on the three featured items.
+- Regenerated outputs: `index.html` FEATURED_WORK + WORK_CAROUSEL regions and `work.md`
+  (via `node scripts/sync-work-content.mjs` — never hand-edited).
+- `index.html` non-generated markup: two `div.profile-name` → `h3` conversions (ids
+  preserved), logo `width`, one `<link rel="icon">` in `<head>`, at most a few pinned
+  CSS rules if heading defaults change rendering.
 
 ## Scenarios
 
@@ -42,7 +56,8 @@ few pinned CSS rules if heading defaults change rendering.
 Given the 20 carousel work-card `img`s lack `loading` and sit below the fold (hero is
 text), When the change lands, Then each gains `loading="lazy"` with existing
 `width`/`height`/`alt` attributes untouched, and the header logo keeps NO `loading`
-attribute (eager).
+attribute (eager). Durable under the generator: the change lives in `renderSlides`, and
+re-running `node scripts/sync-work-content.mjs` produces zero diff beyond it.
 
 ### S-002 — About profile names are real headings
 Given `div.profile-name#about-heading` (Bala) and `div.profile-name#about-krishna-heading`
@@ -58,8 +73,10 @@ inside `aria-hidden` frames have `alt=""`, When the change lands, Then each has 
 descriptive alt naming what the screenshot actually depicts (draft pairs from the
 featured-project h3s: motorygroup → "Car Dealership Automall" platform, fwl → "Wholesale
 Portal", espritcreations → "Online Store"; the implementer verifies each against the
-actual image and adjusts wording to what is shown). Frames stay `aria-hidden`; frames'
-dimensions untouched. Image-search inclusion is hoped-for, not promised.
+actual image and adjusts wording to what is shown). Frames stay `aria-hidden`; frames' dimensions untouched. Image-search inclusion is
+hoped-for, not promised. Durable under the generator: alt text lives in
+`work-items.json` (`imageAlt`) rendered by `renderFeaturedCards`; a re-sync neither
+drops nor alters it.
 
 ### S-004 — logo geometry + icon link that resolves
 Given the logo `img` has `height="48"` and no `width`, and the intrinsic asset is
