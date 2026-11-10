@@ -143,7 +143,7 @@ Issue: `moonray/keryxsolutions.com#5` — same contract, revised r2 after E1's t
 ## Metadata
 
 - lineage: L5 · epoch: E2 · invocation mode: **orchestrated** (escalation principal = backlog-overseer-launch; never ask end-user; terminal reports to orchestrator; steer only after live `paused`)
-- lifecycle state: **`paused`** (live, 2026-11-10, awaiting overseer steer on T1 drift decision) · pipeline phase: `task-T1-drift-hold`
+- lifecycle state: `completed` at the orchestrated boundary — **merge_ready** (2026-11-10; S-005 sanctioned-open pending the orchestrator-run rendered gate) · pipeline phase: `closeout`
 - branch/worktree: `backlog/5-homepage-seo-leftovers` @ `69ad93ff7eb071a060a6ebec39df6333149825cd` (checkout root; branch-in-checkout route — no worktree switch, no branch checkout, primary root untouched)
 - base_sha: `cf6020a` (verified ancestor of HEAD) · implementation_base_sha: `69ad93ff7eb071a060a6ebec39df6333149825cd` (= contract commit = HEAD at init)
 - contract_commit: `69ad93ff7eb071a060a6ebec39df6333149825cd`
@@ -275,18 +275,81 @@ Plan T1: “require **zero diff**”; plan risk table: unintended generated-regi
 - **Option 2:** ratify the **directory form** (`207818c` intent) — requires pre-maintenance outside loop scope (`caseStudyUrl` → directory form + AGENTS.md rule text + `work.md` flip); loop records `handed_off_outside_loop`; successor epoch re-runs T1 for a fresh zero-diff.
 - Not viable: preserving the hand-edited href while regenerating (generator rewrites the whole region).
 
+**Steer received (2026-11-10, escalation principal — verified against ground truth personally): Option 1 — page-file form is canonical.** AGENTS.md:38–41 prescribes page-file with the 7b6cb10 rationale; data + work.md are page-file; 207818c contradicted the reasoned rule and left the baseline unconverged — the rule wins. Resume at T2: regeneration naturally converges the CTA back to `work/motory-group/index.html` via a **distinct, disclosed commit** citing the rule and the reverted hand-edit. No contract change; no new readiness. (Model-routing observation acknowledged by the principal; re-evaluation queued; no lane action.)
+
 ## Task ledger (E2)
 
 | Task | Scenario(s) | Files | Owner | Status | Evidence |
 |---|---|---|---|---|---|
-| T1 recon + precheck | all | read-only + probe (restored) | loop-lane | **drift-hold (paused)** — recon complete; zero-diff gate FAILED on pre-existing `207818c` hand-edit | this section |
-| T2 lazy attrs | S-001 | generator `renderSlides` + regenerated outputs | loop-lane | pending steer | — |
-| T3 heading conversion | S-002 | index.html (non-generated) + `margin-top: 0` pin | loop-lane | pending (pin identified) | — |
-| T4 featured alts | S-003 | generator `renderFeaturedCards` + `imageAlt` data + regenerated outputs | loop-lane | pending | — |
-| T5 logo + icon link | S-004 | index.html head + logo img | loop-lane | pending | — |
-| T6 static validation | S-001..S-004 | read-only | loop-lane | pending | — |
-| T7 conformance matrix | all | docs/spec/homepage-seo-leftovers.conformance.md | loop-lane | pending | — |
-| T8 UT hand-off | S-005 | progress doc | loop-lane | pending | — |
+| T1 recon + precheck | all | read-only + probe (restored) | loop-lane | **complete** — recon done; drift found, escalated, ratified (Option 1); convergence commit `fdc5c50` | T1 section + steer record |
+| T2 lazy attrs | S-001 | generator `renderSlides` + regenerated index.html | loop-lane | **complete** (`bbbbaae`) — 20 insertions = one `loading="lazy"` attr line per carousel img; nothing else | T6 structural 15/15 |
+| T3 heading conversion | S-002 | index.html (non-generated) + `index.css` `margin-top: 0` | loop-lane | **complete** (`a084524`) — 2 `h3.profile-name`, ids + label wiring intact; prettier unchanged | T6 structural |
+| T4 featured alts | S-003 | generator `renderFeaturedCards` + `imageAlt` ×3 data + regenerated index.html | loop-lane | **complete** (`162529a`) — 3 truthful alts (vision-verified per image), `escapeHtml(item.imageAlt ?? '')`, work.md unchanged | T6 structural + alt wording below |
+| T5 logo + icon link | S-004 | index.html head + logo img | loop-lane | **complete** (`eb0407a`) — `width="154"` (500×156 @ 48), `<link rel="icon" href="/favicon.ico">` (no type/sizes — PNG-in-.ico, not unambiguously truthful) | T6 structural |
+| T6 static validation | S-001..S-004 | read-only | loop-lane | **complete** — structural battery 15/15 + second-run idempotency zero-diff + `node --check` | validation log below |
+| T7 conformance matrix | all | docs/spec/homepage-seo-leftovers.conformance.md | loop-lane | complete (this closeout) | matrix file |
+| T8 UT hand-off | S-005 | progress doc | loop-lane | complete (checklist below) | S-005 stays open pending orchestrator gate |
+
+### T6 evidence (commands + results, 2026-11-10)
+
+- Structural battery (`python3` html.parser + regex assertions over `index.html`): **15/15 PASS** — 24 imgs total; 23 `loading="lazy"`; logo eager, `width="154"`+`height="48"`; 20 carousel imgs lazy with `width="340"`/`height="190"`/non-empty alt intact; 3 featured imgs lazy + non-empty alts; 3 device frames `aria-hidden` (whitespace-tolerant check; the single FAIL in the first run was a single-line-regex artifact vs prettier-wrapped attributes — markup correct, re-verified); 2 `h3.profile-name` (`about-heading`, `about-krishna-heading`); no `div.profile-name` remains; `section#about` labelled by `about-heading`, Krishna section by `about-krishna-heading`; exactly 1 `<link rel="icon" href="/favicon.ico">`; no `apple-touch-icon`; tag soup balanced (no parser errors, empty stack).
+- `node scripts/sync-work-content.mjs && npx prettier --write index.html work.md && git diff --exit-code -- index.html work.md` → **zero diff (IDEMPOTENT)** — change fully generator-owned.
+- `node --check scripts/sync-work-content.mjs` → OK (run after each generator edit + final).
+- href existence: `test -f favicon.ico` ✓ (79,612 B; note: content is a 512×512 PNG in an .ico name); `test -f work/motory-group/index.html` ✓.
+- `grep -c 'loading="lazy"' index.html` → **23**.
+
+### Final alt wording (S-003 closeout evidence — what each image actually shows)
+
+- `motorygroup.jpg` — vision-verified: Motory Group used-car dealership homepage (Gainesville FL), “Buy here, pay here” headline, Find a Vehicle / Get Pre-Approved buttons, couple holding car keys by a white car, pre-approval financing section with silver SUV. Alt: `Car Dealership Automall homepage for Motory Group with buy here pay here headline, Find a Vehicle and Get Pre-Approved buttons, and customers holding car keys`
+- `espritcreations.jpg` — vision-verified: Esprit Creations jewelry homepage, “Designed With Love” headline over model wearing turquoise rings/earrings with yellow flowers, Shop button, nav incl. Wholesale/Ethical Sourcing. Alt: `Wholesale Portal homepage for Esprit Creations jewelry with a Designed With Love headline over a model wearing turquoise rings and earrings`
+- `fwl.jpg` — vision-verified: Florida Wholesale Liquidation homepage, “Website Launch Special” 10% off Butcher Block sizes, Shop the Sale button, kitchen hero with acacia butcher block countertop, What’s New section. Alt: `Online Store homepage for Florida Wholesale Liquidation with a Website Launch Special on butcher block countertops beside a kitchen photo`
+- Spec note: the spec S-003 parenthetical **draft pairs swap fwl/espritcreations** relative to the data’s project pairing; the normative clause (“name what the screenshot actually depicts, implementer-verified”) governs and was followed — actual image content confirms the data pairing. Recorded in the matrix.
+- Operator review of final wording: noted at closeout (spec Open Questions).
+
+### T8 — S-005 orchestrator-run rendered gate: ready-to-run hand-off (chrome-devtools, isolated context; run AFTER merge_ready)
+
+**Serve commands (run from the orchestrator's terminal; kill by port/identity after the gate):**
+
+```bash
+# branch build
+cd /Users/bala/Sites/keryxsolutions.com && python3 -m http.server 8765
+# base capture for About parity (pre-change state @ cf6020a)
+mkdir -p /tmp/website5-base && git -C /Users/bala/Sites/keryxsolutions.com archive cf6020a | tar -x -C /tmp/website5-base && cd /tmp/website5-base && python3 -m http.server 8766
+```
+
+**Checklist (both widths: 375px and 1440px):**
+
+1. `new_page` → `http://localhost:8765/` in an isolated context (e.g. name `website5-ut`); let the hero settle.
+2. `resize_page` 375×(device height) → screenshots: hero, header, carousel mid-scroll, About (Bala + Krishna).
+3. `resize_page` 1440×900 → repeat the four screenshots.
+4. Console: `list_console_messages` → expect clean (no errors).
+5. Network: `list_network_requests` → expect zero 404s; spot-check `/favicon.ico`, `resources/keryx-solutions.webp`, the 3 featured jpgs, and carousel jpgs during scroll.
+6. Carousel: cycle a full loop (next arrows or embla API via `evaluate_script`) — first-pass lazy pop-in is acceptable (record it); no persistent blank slots.
+7. About parity: open `http://localhost:8766/#about` (base) at both widths and compare against the branch renders — markup now uses `h3` (base has `div`); rendering must match (the `margin-top: 0` pin is the only default that could have leaked).
+8. Logo geometry: `evaluate_script` `document.querySelector('.logo img').getBoundingClientRect()` → expect ≈154×48 logical at both widths; no layout shift after load (CLS).
+9. LCP: performance entries (`evaluate_script`) → LCP element must be the text hero, not an image (no above-fold image became lazy).
+10. Record: screenshot paths, console/network results, pop-in notes, parity verdict, logo rects, LCP element. S-005 closes only when all items pass at both widths.
+
+## Phase 6 — final review + closeout (E2, 2026-11-10)
+
+### Delegated full-diff review (explore child `04C7FEDD`) — CLEAN
+
+- Report: `{findings: [], inspected: [15 regions]}` over `69ad93ff..HEAD` (5 commits, 5 files, +206/−9). Verified: committed generated regions reconcile exactly with generator+data output (incl. attribute order and verbatim alt strings); `imageAlt ?? ''` fallback yields `alt=""` for items without the field; all 20 carousel hunks add only `loading="lazy"`; h3 ids + aria wiring intact; `.profile-name` grep-exclusive to the two converted elements; no scope leaks; prettier-consistent markup; S-004 truthful (favicon exists, exactly 1 icon link, no apple-touch-icon, 500×156 → 154); convergence commit is exactly the one href line; `work.md` correctly absent (renderWorkMarkdown doesn't render imageAlt).
+- Reviewer's independent check beyond the lane's own: embla init (`main.js:302–322`) uses `loop: true` with transform repositioning, no DOM slide cloning → lazy attrs carousel-safe.
+- **Spot-check (delegated-work acceptance gate):** lane re-read `main.js:299–322` — options `{loop: true, align: "center", containScroll: "trimSnaps", slidesToScroll: 1}`, no cloning — claim holds; report accepted. No findings → no fix loop.
+
+### Documentation drift audit (dry-run; `doc_edits=false` — nothing applied)
+
+- References to changed surfaces: `AGENTS.md` (no semantic drift — `imageAlt` is a new optional data field not enumerated there; the `caseStudyUrl` rule already matches the converged form), `DESIGN.md` (device-frame usage example shows `alt=""` — generic example vs now-truthful values; optional proposal recorded in matrix notes, not applied), `work.md` (generated, converged), issue contract docs. No operational docs (`docs/procedures/`, `docs/operations/`, `.agents/slash/`) exist in this repo; `site.md` has no icon references. **Result: no required documentation edits; one optional proposal (DESIGN.md example) recorded.**
+- Hook note: a PostToolUse spec-quality hook fired on creating the conformance matrix (path pattern `docs/spec/`); the spec itself is unmodified (blob `53dcac01` at HEAD) and its quality was assessed at readiness (oracle 3/3 ready) — no action taken.
+
+### Closeout state
+
+- **merge_ready.** S-005 stays open pending the orchestrator-run rendered gate (assignment + timing preauthorized in the launch contract; T8 checklist + serve commands above). Publication / landing / issue status-close / replacement / cleanup remain overseer-owned.
+- Issue-branch commits (no pushes, no issue status/label changes, no AI-attribution lines): `fdc5c50` (authorized convergence), `bbbbaae` (T2), `a084524` (T3), `162529a` (T4), `eb0407a` (T5), + this closeout commit (matrix + progress).
+- Amendment ledger: empty — no amendments this epoch (the Option-1 steer ratified a decision; authorization revision unchanged).
+- Oracle budgets final: tuple `website5:hsl@69ad93f` → 1/1 verdict, 1/2 transports (plus 2 pre-transport model-availability rejections, non-budget); lineage ordinary-work 0/2 (final review used an explore child, not oracle).
+- Conformance: `passed` — matrix at `docs/spec/homepage-seo-leftovers.conformance.md`, `unreconciled: []`, S-005 Pending (sanctioned-open).
 
 ## Review and escape ledger (E2)
 
@@ -298,6 +361,7 @@ Plan T1: “require **zero diff**”; plan risk table: unintended generated-regi
 - 2026-11-10 Phase 2: inline gate IMPLEMENTABLE; oracle group `10A2A7D2` 3/3 implementable (budget 1/1 verdict, 1/2 transports); maps + first_safe_task T1 persisted.
 - 2026-11-10 Phase 3: toolchain resolved; T1 recon complete; **precheck DRIFT** (featured-cta href, `207818c`); probe restored; paused pending decision.
 - **Resume instruction:** steer "Option 1" → resume same epoch at T2, starting with the disclosed regeneration-convergence commit (`node scripts/sync-work-content.mjs` + prettier; commit message discloses the `work/motory-group/` → `work/motory-group/index.html` line), then T2–T8 per plan. Steer "Option 2" → set state `handed_off_outside_loop`, terminal report (pre-maintenance owned by overseer), new epoch after maintenance. Tuple/readiness untouched by either option (no contract change in Option 1).
+- 2026-11-10 steer: **Option 1 received** (principal verified ground truth). State → `in_progress`; convergence commit first, then T2–T8.
 
 ## Context exception log (E2)
 
