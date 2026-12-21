@@ -43,6 +43,11 @@ link with a "Read the case study" call to action, and adds a case-study line
 to `work.md`. Case-study pages live at `work/<client>/index.html` and include
 the site header, footer, and scheduling modal.
 
+A work item may also carry an optional `imageAlt` — a truthful description of
+what the screenshot depicts. The generator renders it as the featured image's
+`alt` (empty when absent), so image-search presence is driven from the data,
+not hand edits.
+
 Avoid manually editing generated work items in `index.html` unless you are also updating the generator.
 
 ## Insight pages (`/insights/`)

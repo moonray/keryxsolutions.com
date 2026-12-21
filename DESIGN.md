@@ -251,20 +251,21 @@ The current featured-work implementation uses the `.ipad-device` family rather t
 Usage (portrait featured card):
 ```html
 <div class="ipad-device ipad-device--portrait ipad-device--half" aria-hidden="true">
-  <img class="ipad-screenshot" src="..." alt="" loading="lazy" />
+  <img class="ipad-screenshot" src="..." alt="..." loading="lazy" />
 </div>
 ```
 
 Usage (landscape variant when needed):
 ```html
 <div class="ipad-device ipad-device--landscape" aria-hidden="true">
-  <img class="ipad-screenshot" src="..." alt="" loading="lazy" />
+  <img class="ipad-screenshot" src="..." alt="..." loading="lazy" />
 </div>
 ```
 
 Current contract:
 - `.ipad-device--portrait` and `.ipad-device--landscape` use SVG frame overlays from `resources/ipad-frame-portrait.svg` and `resources/ipad-frame-landscape.svg`
 - `.ipad-screenshot` should remain the only image element inside the device wrapper
+- the `alt` text comes from the item's optional `imageAlt` in `resources/work-items.json` (empty when absent); the device frames stay `aria-hidden`
 - the `--half` variant is used in featured-work cards to crop the device while preserving the frame treatment
 - featured-work cards should keep white card backgrounds and neutral surfaces
 - preserve the current proportions and framing unless the device treatment is being intentionally redesigned across the section
