@@ -270,6 +270,12 @@ Current contract:
 - featured-work cards should keep white card backgrounds and neutral surfaces
 - preserve the current proportions and framing unless the device treatment is being intentionally redesigned across the section
 
+### CTA treatments (insight pages, #8)
+
+- Insight-page CTAs use the **gold booking button** (Google-appointment scheduling link, `cta_modal_open` event with trigger context) — the hire route, never a mailto.
+- CTA cards on the insights hub use the **value-prop mint-teal gradient with white text**; the gold button remains reserved for the booking action itself.
+- Both treatments are site-wide CTA vocabulary: reuse before introducing new button styles.
+
 ## Anti-patterns to avoid
 
 - adding new decorative eyebrow text everywhere
